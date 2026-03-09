@@ -1,0 +1,116 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-app: #F0F5F1;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-hover: #F4FAF5;
+    --bg-subtle: #EDF7EF;
+    --border: #DDE8DE;
+    --border-med: #BDD4BF;
+    --brand: #027A42;
+    --brand-light: #1CB87E;
+    --brand-dim: rgba(2,122,66,0.09);
+    --text-1: #0C1E11;
+    --text-2: #2A4830;
+    --text-3: #527558;
+    --text-4: #90B096;
+    --danger: #D93025;
+    --danger-dim: rgba(217,48,37,0.08);
+    --warning: #D98E04;
+    --warning-dim: rgba(217,142,4,0.11);
+    --success-dim: rgba(2,122,66,0.09);
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--bg-app);
+    color: var(--text-1);
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-[5px] h-[5px];
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border-med);
+    @apply rounded-[10px];
+  }
+}
+
+@layer components {
+  .panel {
+    background-color: var(--bg-card);
+    border-color: var(--border);
+    @apply border rounded-xl overflow-hidden mb-[18px] shadow-sm;
+  }
+  
+  .panel-header {
+    background-color: var(--bg-subtle);
+    border-color: var(--border);
+    @apply flex items-center justify-between p-[14px_20px] border-b gap-3;
+  }
+  
+  .panel-title {
+    color: var(--text-1);
+    @apply text-[13.5px] font-bold tracking-tight;
+  }
+  
+  .panel-sub {
+    color: var(--text-4);
+    @apply text-[11.5px] mt-0.5;
+  }
+  
+  .panel-body {
+    @apply p-[18px_20px];
+  }
+
+  .toggle-group {
+    background-color: var(--bg-card);
+    border-color: var(--border);
+    @apply flex border rounded-sm p-[3px] gap-[2px];
+  }
+  
+  .toggle-btn {
+    color: var(--text-3);
+    @apply px-[13px] py-[5px] text-xs font-medium rounded transition-all;
+  }
+  
+  .toggle-btn:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-2);
+  }
+  
+  .toggle-btn.active {
+    background-color: var(--brand);
+    @apply text-white font-bold shadow-[0_1px_4px_rgba(2,122,66,0.25)];
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-online {
+    0%,100% { box-shadow: 0 0 0 2px rgba(28,184,126,0.2); }
+    50% { box-shadow: 0 0 0 5px rgba(28,184,126,0.04); }
+  }
+  
+  .animate-pulse-online {
+    animation: pulse-online 2.2s infinite;
+  }
+
+  @keyframes flash-update {
+    0% { background: rgba(2,122,66,0.1); }
+    100% { background: transparent; }
+  }
+  
+  .animate-flash-update {
+    animation: flash-update 0.6s ease-out;
+  }
+}

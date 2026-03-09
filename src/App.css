@@ -1,0 +1,13 @@
+/* App.css — resetea los defaults de Vite que rompen recharts */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+
+#root {
+  /* RESET del template Vite — estos valores rompen ResponsiveContainer */
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  width: 100%;
+  height: 100%;
+}
